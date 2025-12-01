@@ -32,7 +32,7 @@ class SettingsScreen extends StatelessWidget {
                   children: [
                     _gap,
                     const Text(
-                      'Settings',
+                      'Cài đặt',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: 'Press Start 2P',
@@ -42,12 +42,12 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     _gap,
                     const _NameChangeLine(
-                      'Name',
+                      'Tên',
                     ),
                     ValueListenableBuilder<bool>(
                       valueListenable: settings.soundsOn,
                       builder: (context, soundsOn, child) => _SettingsLine(
-                        'Sound FX',
+                        'Âm thanh',
                         Icon(soundsOn ? Icons.graphic_eq : Icons.volume_off),
                         onSelected: () => settings.toggleSoundsOn(),
                       ),
@@ -55,13 +55,13 @@ class SettingsScreen extends StatelessWidget {
                     ValueListenableBuilder<bool>(
                       valueListenable: settings.musicOn,
                       builder: (context, musicOn, child) => _SettingsLine(
-                        'Music',
+                        'Nhạc',
                         Icon(musicOn ? Icons.music_note : Icons.music_off),
                         onSelected: () => settings.toggleMusicOn(),
                       ),
                     ),
                     _SettingsLine(
-                      'Reset progress',
+                      'Khởi tạo lại',
                       const Icon(Icons.delete),
                       onSelected: () {
                         context.read<PlayerProgress>().reset();

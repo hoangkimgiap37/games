@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "136036536396",
+    "project_id": "dino-run-5c333",
+    "storage_bucket": "dino-run-5c333.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136036536396:android:a91447ac3200282de2e4e9",
+        "android_client_info": {
+          "package_name": "com.example.basic"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6GEWkfETJHkwwQD1SaRUqTJFgn6nAP38"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,10 +1,10 @@
-name: basic
-description: A basic game built in Flutter.
+name: jurassic_runner
+description: An exciting endless runner game featuring a brave dinosaur escaping through the Jurassic era!
 
 # Prevent accidental publishing to pub.dev.
 publish_to: 'none'
 
-version: 0.0.1+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.0.0
@@ -13,18 +13,29 @@ dependencies:
   flutter:
     sdk: flutter
 
-  audioplayers: ^5.2.0
+  audioplayers: ^6.5.1
   cupertino_icons: ^1.0.6
-  go_router: ^13.0.0
+  go_router: ^17.0.0
   logging: ^1.2.0
   provider: ^6.0.5
   shared_preferences: ^2.2.2
+  hive: ^2.2.3
+  path_provider: ^2.1.1
+  flame: ^1.14.0
+  flame_audio: ^2.1.7
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  share_plus: ^7.2.2
+  google_mobile_ads: ^5.1.0
 
 dev_dependencies:
-  flutter_lints: ^3.0.0
+  hive_generator: 2.0.1
+  build_runner: ^2.4.7
+  flutter_lints: ^5.0.0
   flutter_test:
     sdk: flutter
-  flutter_launcher_icons: ^0.13.1
+  flutter_launcher_icons: ^0.14.4
   test: ^1.24.3
 
 flutter:
@@ -32,13 +43,29 @@ flutter:
 
   assets:
     - assets/images/
-    - assets/music/
-    - assets/sfx/
+    - assets/images/dino/
+    - assets/images/dino/gifs/
+    - assets/images/dino/parallax/
+    - assets/images/dino/sheets/
+    - assets/images/dino/enemy/bat/
+    - assets/images/dino/enemy/angrypig/
+    - assets/images/dino/enemy/rino/
+    - assets/audio/
+    - assets/audio/dino/
+    - assets/audio/pixel/
+    - assets/audio/sfx/
+    - assets/audio/music/
 
   fonts:
     - family: Permanent Marker
       fonts:
         - asset: assets/fonts/Permanent_Marker/PermanentMarker-Regular.ttf
+    - family: Game
+      fonts:
+        - asset: assets/fonts/Game.ttf
+    - family: Audiowide
+      fonts:
+        - asset: assets/fonts/Audiowide/Audiowide-Regular.ttf
 
 flutter_launcher_icons:
   android: true

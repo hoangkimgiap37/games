@@ -1,224 +1,248 @@
-A starter Flutter project with a minimal shell of a game
-including the following features:
+# 🦖 Dino Run - Enhanced Endless Runner Game
 
-- main menu screen
-- basic navigation
-- game-y theming
-- settings
-- sound
+A feature-rich endless runner game built with Flutter & Flame, featuring coins, power-ups, achievements, cloud save, and stunning visual effects.
 
-You can jump directly into building your game in `lib/play_session/`.
+## 🎮 Features
 
-When you're ready for things like ads, in-app purchases, achievements,
-analytics, crash reporting, and so on, 
-there are resources ready for you
-at [flutter.dev/games](https://flutter.dev/games).
+### Core Gameplay
+- **Multi-Level System**: 10 unique levels with different themes and difficulty
+- **Endless Runner Mechanics**: Jump, dodge enemies, collect coins
+- **Progressive Difficulty**: Enemy spawn rates and speeds increase per level
+- **Lives System**: 5 lives per run with visual feedback
 
+### 💰 Economy System
+- **Coin Collection**: Collect coins during gameplay (ground & air spawns)
+- **Persistent Currency**: Total coins saved across sessions
+- **Shop System**: Purchase skins and power-up packs
+- **Visual Feedback**: Sparkle particles on collection
 
-# Development
+### ⚡ Power-Ups
+- **Shield**: Protects from one enemy hit (with explosion effect)
+- **Speed Boost**: Increases game speed temporarily
+- **Magnet**: Auto-attracts nearby coins
+- **Double Jump**: Allows mid-air jump
 
-To run the app in debug mode:
+### 🏆 Achievements & Progression
+- **Achievement Tracking**: 
+  - First Jump
+  - Coin Collector (collect 100 coins)
+  - High Scorer (reach score 1000)
+  - Power User (use 10 power-ups)
+- **Cloud Save**: Auto-sync progress to Firebase Firestore
+- **Achievements UI**: View progress and claim coin rewards
 
-    flutter run
+### 🎨 Visual & Audio Polish
+- **Particle Effects**:
+  - Dust particles on landing
+  - Explosion on shield break
+  - Sparkles on coin collection
+  - Power-up pickup effects
+- **Combo System**: Visual feedback for coin collection streaks (x5, x10, x20+)
+- **Dynamic Backgrounds**: 5 themed backgrounds (Desert, Forest, Mountain, Night, Sunset)
+- **Sound Effects**: Jump, hurt, coin collection sounds
 
-It is often convenient to develop your game as a desktop app.
-For example, you can run `flutter run -d macOS`, and get the same UI
-in a desktop window on a Mac. That way, you don't need to use a
-simulator/emulator or attach a mobile device.
+### ☁️ Firebase Integration
+- **Anonymous Authentication**: Automatic sign-in
+- **Cloud Firestore**: Auto-sync player data
+- **Offline Support**: Graceful degradation when offline
+- **Data Merging**: Smart merge when syncing from multiple devices
 
+## 🏗️ Architecture
 
-## Code organization
-
-Code is organized in a loose and shallow feature-first fashion.
-In `lib/`, you'll therefore find directories such as `audio`,
-`main_menu` or `settings`. Nothing fancy, but usable.
-
-```text
-lib
-├── app_lifecycle
-├── audio
-├── game_internals
-├── level_selection
-├── main_menu
-├── play_session
-├── player_progress
-├── settings
-├── style
-├── win_game
-│
-├── main.dart
-└── router.dart
+### Modular Design
+```
+lib/
+├── game/
+│   ├── common/              # Shared game logic
+│   │   ├── achievement.dart
+│   │   ├── achievement_manager.dart
+│   │   ├── audio_manager.dart
+│   │   ├── cloud_save_service.dart
+│   │   ├── game_theme.dart
+│   │   ├── player_data.dart
+│   │   ├── power_up_type.dart
+│   │   └── shop_item.dart
+│   └── dino_run/           # Dino Run specific
+│       ├── components/      # Game entities
+│       │   ├── background.dart
+│       │   ├── coin.dart
+│       │   ├── coin_manager.dart
+│       │   ├── combo_manager.dart
+│       │   ├── dino.dart
+│       │   ├── enemy.dart
+│       │   ├── enemy_manager.dart
+│       │   ├── power_up.dart
+│       │   └── power_up_manager.dart
+│       ├── effects/         # Visual effects
+│       │   └── particle_effects.dart
+│       ├── model/           # Data models
+│       │   └── level_data.dart
+│       └── widget/          # UI screens
+│           ├── achievements_screen.dart
+│           ├── hud.dart
+│           ├── level_select_screen.dart
+│           ├── shop_screen.dart
+│           └── ...
 ```
 
-The state management approach is intentionally low-level. That way, it's easy to
-take this project and run with it, without having to learn new paradigms, or having
-to remember to run `flutter pub run build_runner watch`. You are,
-of course, encouraged to use whatever paradigm, helper package or code generation
-scheme that you prefer.
+### Key Systems
 
+#### 1. **PlayerData** (Hive + Cloud Sync)
+- Persistent local storage with Hive
+- Auto-sync to Firestore on changes
+- Tracks: coins, scores, levels, purchases, achievements
 
-## Building for production
+#### 2. **Achievement System**
+- `AchievementManager` tracks progress
+- `Achievement` class with types: collectCoins, reachScore, playGames, usePowerUps
+- Integrated into game events (jump, coin collection, etc.)
 
-To build the app for iOS (and open Xcode when finished):
+#### 3. **Particle Effects**
+- `ParticleEffects` helper class
+- Reusable effects: dust, explosion, sparkle, power-up pickup
+- Integrated into game actions
 
-```shell
-flutter build ipa && open build/ios/archive/Runner.xcarchive
-```
+#### 4. **Combo System**
+- `ComboManager` tracks coin streaks
+- Visual text feedback with color grading
+- Auto-reset after 2 seconds
 
-To build the app for Android (and open the folder with the bundle when finished):
+## 🚀 Getting Started
 
-```shell
-flutter build appbundle && open build/app/outputs/bundle/release
-```
+### Prerequisites
+- Flutter SDK (3.0+)
+- Dart SDK (3.0+)
+- Firebase project (optional, mock config provided)
 
-While the template is primarily meant for mobile games, you can also publish
-for the web. This might be useful for web-based demos, for example,
-or for rapid play-testing. The following command requires installing
-[`peanut`](https://pub.dev/packages/peanut/install).
+### Installation
 
+1. **Clone the repository**
 ```bash
-flutter pub global run peanut \
---web-renderer canvaskit \
---extra-args "--base-href=/name_of_your_github_repo/" \
-&& git push origin --set-upstream gh-pages
+git clone <your-repo-url>
+cd dino-run
 ```
 
-The last line of the command above automatically pushes
-your newly built web game to GitHub pages, assuming that you have
-that set up.
+2. **Install dependencies**
+```bash
+flutter pub get
+```
 
-Lastly, it is of course possible to build your game for desktop platforms:
-Windows, Linux and macOS. 
-Follow the [standard instructions](https://docs.flutter.dev/platform-integration/desktop).
+3. **Configure Firebase** (Optional)
+```bash
+# Install FlutterFire CLI
+dart pub global activate flutterfire_cli
 
+# Configure Firebase
+flutterfire configure
+```
 
-# Integrations
+4. **Run the app**
+```bash
+flutter run
+```
 
-Focus on making your core gameplay fun first. Don't worry about
-integrations like ads, in-app purchases, analytics, and so on.
-It's easy to add them later, and you can find recipes and codelabs
-for them at [flutter.dev/games](https://flutter.dev/games).
+## 🔧 Configuration
 
-Change the package name of your game
-before you start any of the deeper integrations.
-[StackOverflow has instructions](https://stackoverflow.com/a/51550358/1416886)
-for this, and the [`rename`](https://pub.dev/packages/rename) tool
-(on pub.dev) automates the process.
+### Firebase Setup (Optional)
+If you want cloud save functionality:
 
+1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
+2. Run `flutterfire configure`
+3. Select your project and platforms (iOS, Android, Web)
+4. The tool will generate `lib/firebase_options.dart`
 
-## Audio
+**Note**: The app works offline with a mock Firebase config. Cloud save will be disabled until you configure a real Firebase project.
 
-Audio is enabled by default and ready to go. You can modify code
-in `lib/audio/` to your liking.
+### Customization
 
-You can find some music
-tracks in `assets/music` — these are Creative Commons Attribution (CC-BY)
-licensed, and are included in this repository with permission. If you decide
-to keep these tracks in your game, please don't forget to give credit
-to the musician, [Mr Smith][].
-
-[Mr Smith]: https://freemusicarchive.org/music/mr-smith
-
-The repository also includes a few sound effect samples in `assets/sfx`.
-These are public domain (CC0) and you will almost surely want to replace
-them because they're just recordings of a developer doing silly sounds
-with their mouth.
-
-## Logging
-
-The template uses the [`logging`](https://pub.dev/packages/logging) package
-to log messages to the console. This makes it very easy to log messages
-from anywhere with something like the following:
-
+#### Add New Levels
+Edit `lib/game/dino_run/model/level_data.dart`:
 ```dart
-import 'package:logging/logging.dart';
-
-final _log = Logger('Foo');
-
-void foo() {
-  _log.info('Hello, world!');
-}
+static final allLevels = [
+  LevelData(
+    id: 11,
+    name: 'Your Level',
+    description: 'Description',
+    requiredScore: 1500,
+    backgroundTheme: BackgroundTheme.custom,
+    enemySpawnRate: 1.5,
+    enemySpeedMultiplier: 1.3,
+  ),
+];
 ```
 
-This will show up in the console as:
-
-```text
-[Foo] Hello, world!
+#### Add New Achievements
+Edit `lib/game/common/achievement_manager.dart`:
+```dart
+Achievement(
+  id: 'new_achievement',
+  title: 'Achievement Name',
+  description: 'Description',
+  coinReward: 100,
+  type: AchievementType.collectCoins,
+  targetValue: 500,
+),
 ```
 
-When using Flutter DevTools, all the metadata of the log message is preserved, 
-so you can filter by logger name, log level, and so on.
-
-Later, when you're closer to production, you can gather these log messages
-(see `lib/main.dart`) and send them to a service like Firebase Crashlytics
-when appropriate.
-See [`firebase_crashlytics`](https://pub.dev/packages/firebase_crashlytics)
-for more information.
-
-
-## Settings
-
-The settings page is enabled by default, and accessible both
-from the main menu and through the "gear" button in the play session screen.
-
-Settings are saved to local storage using the 
-[`shared_preferences`](https://pub.dev/packages/shared_preferences)
-package.
-To change what preferences are saved and how, edit files in
-`lib/settings/persistence`.
-
-
-# Icon
-
-To update the launcher icon, first change the files
-`assets/icon-adaptive-foreground.png` and `assets/icon.png`.
-Then, run the following:
-
-```bash
-dart run flutter_launcher_icons:main
+#### Add New Shop Items
+Edit `lib/game/common/shop_item.dart`:
+```dart
+ShopItem(
+  id: 'new_skin',
+  name: 'Skin Name',
+  description: 'Description',
+  price: 500,
+  type: ShopItemType.skin,
+  iconAsset: 'assets/images/skin.png',
+),
 ```
 
-You can [configure](https://github.com/fluttercommunity/flutter_launcher_icons#book-guide)
-the look of the icon in the `flutter_icons:` section of `pubspec.yaml`.
+## 📱 Supported Platforms
+- ✅ iOS (15.0+)
+- ✅ Android
+- ✅ Web
+- ✅ macOS
+- ✅ Windows
 
+## 🎯 Roadmap
 
-# Troubleshooting
+### Completed ✅
+- [x] Multi-level system
+- [x] Coin economy
+- [x] Power-ups system
+- [x] Shop UI
+- [x] Achievement tracking
+- [x] Firebase cloud save
+- [x] Particle effects
+- [x] Combo system
 
-## CocoaPods
+### Future Enhancements 🚧
+- [ ] Daily missions system
+- [ ] Global leaderboard
+- [ ] Character variations (5 dinos with unique abilities)
+- [ ] More achievements (20+ total)
+- [ ] Social features (share scores)
+- [ ] In-app purchases
 
-When upgrading to higher versions of Flutter or plugins, you might encounter an error when
-building the iOS or macOS app. A good first thing to try is to delete the `ios/Podfile.lock`
-file (or `macos/Podfile.lock`, respectively), then trying to build again. (You can achieve
-a more thorough cleanup by running `flutter clean` instead.)
+## 🛠️ Tech Stack
+- **Framework**: Flutter 3.x
+- **Game Engine**: Flame 1.30+
+- **State Management**: Provider
+- **Local Storage**: Hive
+- **Backend**: Firebase (Auth, Firestore)
+- **Audio**: flame_audio
 
-If this doesn't help, here are some more methods:
+## 📄 License
+This project is licensed under the BSD-style license - see the LICENSE file for details.
 
-- See if everything is still okay with your Flutter and CocoaPods installation
-  by running `flutter doctor`. Revisit the macOS 
-  [Flutter installation guide](https://docs.flutter.dev/get-started/install/macos)
-  if needed.
-- Update CocoaPods specs directory:
+## 🙏 Acknowledgments
+- Flame engine community
+- Flutter team
+- Original Dino Run game inspiration
 
-  ```sh
-  cd ios
-  pod repo update
-  cd ..
-  ```
+## 📞 Support
+For issues or questions, please open an issue on GitHub.
 
-  (Substitute `ios` for `macos` when appropriate.)
-- Open the project in Xcode, 
-  [increase the build target](https://stackoverflow.com/a/38602597/1416886),
-  then select _Product_ > _Clean Build Folder_.
+---
 
-## Warnings in console
-
-When running the game for the first time, you might see warnings like the following:
-
-> Note: Some input files use or override a deprecated API.
-
-or
-
-> warning: 'viewState' was deprecated in macOS 11.0: Use -initWithState: instead
-
-These warning come from the various plugins that are used by the template. They are not harmful 
-and can be ignored. The warnings are meant for the plugin authors, not for you, the game developer.
+**Made with ❤️ using Flutter & Flame**

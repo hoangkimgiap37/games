@@ -1,0 +1,9 @@
+class Config{
+  static const gameSpeed = 200.0;
+  static const groundHeight = 32.0;
+  static const dinoTopBottomSpacing = 10.0;
+  static const numberOfTileAlongWidth = 10.0;
+  static const pipeInterval = 1.5;
+  static const birthVelocity = 210;
+  static const gravity = 800.0;
+}

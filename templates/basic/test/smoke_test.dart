@@ -3,7 +3,8 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:basic/main.dart';
+import 'package:jurassic_runner/main.dart';
+import 'package:flame/game.dart';
 
 void main() {
   testWidgets('smoke test', (tester) async {
@@ -34,7 +35,8 @@ void main() {
     await tester.tap(find.text('Level #1'));
     await tester.pumpAndSettle();
 
-    // Find the first level's "tutorial" text.
-    expect(find.text('Drag the slider to 5% or above!'), findsOneWidget);
+    // Find the game widget.
+    expect(find.byWidgetPredicate((widget) => widget is GameWidget),
+        findsOneWidget);
   });
 }

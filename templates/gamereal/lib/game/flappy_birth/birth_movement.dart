@@ -1,0 +1,1 @@
+enum BirthMovement {middle,up,down}
